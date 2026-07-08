@@ -1,0 +1,417 @@
+/* ============================================================
+   HD THEME OVERRIDE  —  loaded LAST, on top of base/screens/battle.
+   Converts the 8-bit retro skin into a modern, high-fidelity game
+   UI: clean typography, glass panels, gradient buttons, smooth
+   rounded bars, graded/blurred environments. No pixelation.
+   ============================================================ */
+:root {
+  /* modern game typography */
+  --font-head: 'Poppins', system-ui, 'Segoe UI', sans-serif;
+  --font-body: 'Poppins', system-ui, 'Segoe UI', sans-serif;
+  /* radii + soft shadows replace hard pixel offsets */
+  --r: 16px; --r-sm: 11px; --r-pill: 999px;
+  --glass: rgba(20,24,42,.66);
+  --glass-2: rgba(30,36,60,.72);
+  --glass-brd: rgba(255,255,255,.10);
+  --soft: 0 14px 34px rgba(0,0,0,.46);
+  --soft-sm: 0 6px 16px rgba(0,0,0,.34);
+  --hi: inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+/* ---- global de-pixel ---- */
+body, .title-scene, .hub, .arena, .token, .token img.art,
+.battle-trainer, #fx-canvas { image-rendering: auto; }
+body { font-weight: 500; letter-spacing: .005em; -webkit-font-smoothing: antialiased; }
+
+/* deep gradient room instead of scanline grid */
+#frame {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -8%, #1d2650 0%, transparent 60%),
+    linear-gradient(180deg, #0b0e1e 0%, #0a0c18 100%);
+}
+#frame::after { display: none; }            /* kill CRT scanlines */
+#veil { transition: opacity .32s ease; background: #0a0c18; }
+
+/* ---- typography scale (Poppins is far shorter than Press Start 2P) ---- */
+h1 { font-size: 2rem; font-weight: 800; letter-spacing: .01em; }
+h2 { font-size: 1.32rem; font-weight: 700; letter-spacing: .01em; }
+h3 { font-size: 1rem; font-weight: 600; letter-spacing: .06em; color: var(--dim); }
+.dim, small { color: var(--dim); }
+
+/* ---- glass panels ---- */
+.panel {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid var(--glass-brd);
+  outline: none;
+  border-radius: var(--r);
+  box-shadow: var(--soft), var(--hi);
+  clip-path: none;
+}
+
+/* ---- buttons ---- */
+.btn {
+  font-family: var(--font-head); font-weight: 700; font-size: .92rem;
+  letter-spacing: .04em; text-transform: uppercase;
+  background: linear-gradient(180deg, #333a58, #262b45);
+  color: var(--ink);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: var(--r-sm);
+  box-shadow: var(--soft-sm), var(--hi);
+  padding: .7em 1.3em;
+  transition: transform .13s ease, filter .13s ease, box-shadow .13s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.09); box-shadow: 0 10px 24px rgba(0,0,0,.42), var(--hi); }
+.btn:active:not(:disabled) { transform: translateY(0); box-shadow: var(--soft-sm); }
+.btn.big { font-size: 1.12rem; padding: .95em 2em; border-radius: 14px; }
+.btn.small { font-size: .78rem; padding: .55em 1em; }
+.btn.primary { background: linear-gradient(180deg, #5cc0ff, #2f8fe6); color: #04121f; box-shadow: 0 10px 26px rgba(47,143,230,.4), var(--hi); }
+.btn.gold { background: linear-gradient(180deg, #ffdd82, #f2b53c); color: #3d2c00; box-shadow: 0 10px 26px rgba(242,181,60,.34), var(--hi); }
+.btn.danger { background: linear-gradient(180deg, #ff8088, #e0505c); color: #33060a; box-shadow: 0 10px 26px rgba(224,80,92,.34), var(--hi); }
+.btn.ghost { background: rgba(255,255,255,.06); }
+.backbtn { font-size: .8rem; }
+
+/* ---- chips & badges ---- */
+.chip {
+  background: rgba(255,255,255,.07); border: 1px solid var(--glass-brd);
+  box-shadow: none; border-radius: var(--r-pill); padding: .28em .85em; font-size: .95rem; font-weight: 600;
+}
+.type-badge {
+  font-family: var(--font-head); font-weight: 700; font-size: .72rem;
+  border: none; box-shadow: none; border-radius: var(--r-pill);
+  padding: .22em .75em; text-shadow: 0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ---- top bar ---- */
+.topbar {
+  background: var(--glass-2);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--glass-brd);
+  box-shadow: 0 4px 20px rgba(0,0,0,.3);
+}
+.topbar h2 { font-size: 1.15rem; }
+
+/* ---- inputs ---- */
+input[type=text], .ftue input[type=text] {
+  font-family: var(--font-body); font-weight: 600; font-size: 1.1rem;
+  background: rgba(255,255,255,.94); color: #10131f;
+  border: 1px solid rgba(255,255,255,.3); border-radius: 12px;
+  box-shadow: var(--soft-sm); padding: .75em 1em;
+}
+
+/* ---- dialogue: dark glass speech box ---- */
+.dialogue {
+  background: rgba(14,18,32,.9);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: #fff; border: 1px solid var(--glass-brd);
+  border-radius: var(--r); box-shadow: var(--soft);
+  clip-path: none;
+}
+.dialogue .who { font-family: var(--font-head); font-weight: 700; font-size: .95rem; color: var(--neon); }
+.dialogue .txt { font-size: 1.35rem; font-weight: 500; }
+.dialogue .cue { color: var(--neon); }
+
+/* ---- toasts ---- */
+.toast {
+  background: var(--glass-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-brd); border-radius: 12px; box-shadow: var(--soft);
+  font-weight: 600; animation: toast-in .25s ease, toast-out .3s ease 2.7s forwards;
+}
+
+/* =====================  TITLE (start of game)  ===================== */
+/* Same rendered world as the lobby, so the game opens on a real place. */
+.title-scene { background: url("../img/lobby.svg") center / cover no-repeat, #0d1730; }
+.title-scene::before {
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 46%, transparent 46%, rgba(8,11,26,.6)),
+    linear-gradient(180deg, rgba(8,11,26,.15), transparent 30%, transparent 62%, rgba(8,11,26,.5));
+}
+.title-scene .skyline { display: none; }
+.title-logo .poke { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; letter-spacing: .5em; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.title-logo .champ {
+  font-family: var(--font-head); font-weight: 800; letter-spacing: .02em;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  background: linear-gradient(180deg, #8fe9ff, #37a8e6 70%, #2b7fd0);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 6px 26px rgba(55,168,230,.5);
+}
+.title-logo .tag { font-size: 1.15rem; font-weight: 500; }
+
+/* =====================  HUB  ===================== */
+.hub {
+  background:
+    radial-gradient(ellipse 65% 50% at 50% 82%, rgba(120,150,255,.26), transparent 60%),
+    radial-gradient(ellipse 120% 70% at 50% 0%, rgba(80,70,150,.3), transparent 62%),
+    linear-gradient(180deg, #0b1024 0%, #151d40 60%, #1a2350 100%);
+}
+.hub-hero .gym-sign {
+  font-family: var(--font-head); font-weight: 700; font-size: 1rem;
+  background: var(--glass-2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-brd); border-radius: var(--r-pill);
+  box-shadow: var(--soft-sm); text-shadow: none; color: var(--gold);
+}
+.rank-badge {
+  background: var(--glass-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-brd); border-radius: 14px; box-shadow: var(--soft-sm);
+}
+.rank-badge .tier { font-family: var(--font-head); font-weight: 700; font-size: .9rem; }
+.hero-say, .hero-team {
+  background: var(--glass-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-brd); border-radius: 14px; box-shadow: var(--soft-sm); color: #fff;
+}
+.hero-say .who { font-family: var(--font-head); font-weight: 700; font-size: .85rem; color: var(--neon); }
+.hero-team .slot-empty { border: 2px dashed rgba(255,255,255,.2); border-radius: 12px; }
+.hero-platform {
+  background: radial-gradient(ellipse at center, rgba(140,175,255,.5) 0 34%, rgba(70,95,175,.22) 62%, transparent 78%);
+  filter: blur(2px);
+}
+
+/* bottom nav → rounded glass */
+.hub-nav {
+  background: var(--glass-2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-top: 1px solid var(--glass-brd); box-shadow: 0 -6px 24px rgba(0,0,0,.32);
+  gap: .6rem; padding: .7rem 1.1rem;
+}
+.nav-btn {
+  background: rgba(255,255,255,.05); border: 1px solid var(--glass-brd);
+  border-radius: 14px; box-shadow: none;
+  transition: transform .13s ease, filter .13s ease, border-color .13s ease;
+}
+.nav-btn:hover, .nav-btn.sel { transform: translateY(-2px); filter: brightness(1.1); border-color: var(--neon); }
+.nav-btn.primary {
+  border-color: rgba(255,210,120,.85);
+  background: linear-gradient(180deg, #ffd873, #f4ac30);
+  box-shadow: 0 12px 28px rgba(240,169,47,.5), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.nav-btn.primary .lbl { color: #3d2600; }
+.nav-btn.primary .ic { filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+.nav-btn.primary:hover, .nav-btn.primary.sel { border-color: #fff; filter: brightness(1.05); }
+.nav-btn .lbl { font-family: var(--font-head); font-weight: 600; font-size: .74rem; }
+.nav-btn .badge { font-family: var(--font-head); font-weight: 700; font-size: .62rem; border: none; border-radius: var(--r-pill); padding: .2em .5em; }
+.cmd-hint { background: transparent; border-top: 1px solid rgba(255,255,255,.06); font-size: .95rem; }
+
+/* =====================  BATTLE  ===================== */
+/* graded, softly-blurred scene → depth-of-field behind the sharp 3D models */
+.arena {
+  filter: saturate(1.12) brightness(.92) contrast(1.03) blur(2.5px);
+  transform: scale(1.1);
+}
+.arena::after {
+  background:
+    radial-gradient(130% 75% at 50% 88%, transparent 46%, rgba(0,0,0,.4)),
+    linear-gradient(180deg, rgba(10,14,30,.25) 0%, transparent 30%, transparent 70%, rgba(8,10,24,.35) 100%);
+}
+#fx-canvas { image-rendering: auto; }
+
+/* HP plates → dark glass cards with smooth rounded bars */
+.plate {
+  background: rgba(12,16,30,.82); color: #eef1f8;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-brd); border-radius: 16px;
+  box-shadow: var(--soft);
+}
+.plate .nm-row b { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; }
+.plate .lv, .plate .hp-nums, .plate .hp-nums .pct { color: #c7cede; }
+.plate .hp-nums .pct { font-family: var(--font-head); font-weight: 700; font-size: .95rem; color: #fff; }
+.plate .hp-shell { height: .62rem; background: rgba(255,255,255,.12); border: none; border-radius: var(--r-pill); overflow: hidden; }
+.plate .hp-fill { background: linear-gradient(90deg, #5be08c, #34b866); border-radius: var(--r-pill); transition: width .5s cubic-bezier(.4,0,.2,1); }
+.plate .hp-fill.mid { background: linear-gradient(90deg, #ffd86b, #e9b23f); }
+.plate .hp-fill.low { background: linear-gradient(90deg, #ff7a83, #e04d59); }
+.status-tag { font-family: var(--font-head); font-weight: 700; font-size: .62rem; border: none; border-radius: var(--r-pill); padding: .28em .7em; }
+.stage-chip { border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #dfe4f0; }
+.stage-chip.up { color: #5be08c; border-color: rgba(91,224,140,.5); }
+.stage-chip.dn { color: #ff7a83; border-color: rgba(255,122,131,.5); }
+
+/* on-scene message + move cluster */
+.log-line {
+  background: rgba(12,16,30,.86); color: #eef1f8;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-brd); border-radius: 14px; box-shadow: var(--soft);
+  font-weight: 500; font-size: 1.15rem;
+}
+.move-btn {
+  background: rgba(18,22,40,.86); color: var(--ink);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-brd);
+  border-left: 5px solid var(--mv-color, var(--line));
+  border-radius: 12px; box-shadow: var(--soft-sm);
+  transition: transform .12s ease, filter .12s ease;
+}
+.move-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.14); }
+.move-btn:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
+.move-btn .mv-nm { font-family: var(--font-head); font-weight: 700; font-size: .92rem; }
+.move-btn .mv-eff { font-family: var(--font-head); font-weight: 700; font-size: .66rem; }
+.top-btn {
+  background: rgba(18,22,40,.82); color: var(--ink);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-brd); border-radius: 11px; box-shadow: var(--soft-sm);
+  transition: transform .12s ease, filter .12s ease;
+}
+.top-btn:hover { transform: translateY(-1px); filter: brightness(1.14); }
+.top-btn:active { transform: translateY(0); box-shadow: none; }
+.top-btn.quit { border-color: rgba(255,105,115,.6); color: var(--danger); font-family: var(--font-head); font-weight: 700; font-size: .78rem; }
+.top-btn.auto { border-color: rgba(115,239,247,.6); color: var(--neon); font-family: var(--font-head); font-weight: 700; font-size: .78rem; }
+.top-btn.auto.on { background: var(--neon); color: #06232b; animation: none; box-shadow: 0 0 16px rgba(115,239,247,.6); }
+.field-chip { background: rgba(115,239,247,.12); border: 1px solid rgba(115,239,247,.4); border-radius: var(--r-pill); }
+.party-row {
+  background: var(--glass-2); border: 1px solid var(--glass-brd); border-radius: 12px;
+  box-shadow: var(--soft-sm); transition: transform .12s ease, filter .12s ease;
+}
+.party-row:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.12); }
+.party-row:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
+.mega-toggle { border: 1px solid var(--magenta); border-radius: 11px; background: rgba(210,117,250,.12); font-family: var(--font-head); font-weight: 700; font-size: .82rem; box-shadow: none; color: #f0d0ff; }
+.mega-toggle.armed { background: var(--magenta); color: #2b0b3d; animation: none; box-shadow: 0 0 16px rgba(210,117,250,.6); }
+.timer-ring { font-family: var(--font-head); font-weight: 700; }
+.battle-trainer { image-rendering: auto; }
+
+/* =====================  MENUS  ===================== */
+.mode-card { border-radius: var(--r); transition: transform .14s ease, filter .14s ease; }
+.mode-card:hover:not(.off) { transform: translateY(-4px); filter: brightness(1.1); }
+.mode-card h2 { font-size: 1.2rem; }
+.mode-card .ic { filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
+.vs-screen .vs { font-family: var(--font-head); font-weight: 800; text-shadow: 0 6px 24px rgba(210,117,250,.5); }
+.vs-trainer .face { filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+.vs-trainer h2 { font-size: 1.25rem; }
+.preview-mon { border-radius: 12px; border: 1px solid transparent; }
+.preview-mon.pickable:hover { background: rgba(255,255,255,.06); border-color: var(--glass-brd); }
+.preview-mon.picked { background: rgba(115,239,247,.1); border-color: var(--neon); box-shadow: inset 0 0 0 1px var(--neon); }
+.preview-mon .ord { font-family: var(--font-head); font-weight: 700; font-size: .8rem; border: none; border-radius: var(--r-pill); }
+
+/* box / recruit / inspector */
+.box-mon { border-radius: 12px; border: 1px solid transparent; }
+.box-mon:hover, .box-mon.selected { background: rgba(255,255,255,.06); border-color: var(--glass-brd); box-shadow: none; }
+.box-mon .nm { font-size: .95rem; font-weight: 600; }
+.recruit-card .nm { font-family: var(--font-head); font-weight: 700; font-size: 1rem; }
+.statbar .bar { border-radius: var(--r-pill); background: rgba(255,255,255,.1); box-shadow: none; overflow: hidden; }
+.statbar .bar > i { background: linear-gradient(90deg, #5be08c, #34b866); border-radius: var(--r-pill); }
+.move-row { background: rgba(255,255,255,.05); border: 1px solid var(--glass-brd); border-radius: 10px; }
+
+/* missions */
+.mission .m-icon { border-radius: 12px; border: 1px solid var(--glass-brd); background: rgba(255,255,255,.06); box-shadow: none; }
+.mission .info b { font-size: 1.15rem; font-weight: 700; }
+.mission .prog { border-radius: var(--r-pill); background: rgba(255,255,255,.1); box-shadow: none; height: .85rem; }
+.mission .prog > i { background: linear-gradient(90deg, #5be08c, #34b866); border-radius: var(--r-pill); }
+.mission .reward { font-family: var(--font-head); font-weight: 700; font-size: .9rem; }
+.mission.done { box-shadow: var(--soft), inset 0 0 0 2px var(--ok); }
+
+/* results */
+.results .verdict { font-family: var(--font-head); font-weight: 800; }
+.results .verdict.won { text-shadow: 0 6px 30px rgba(255,205,117,.55); }
+.rankup-banner { font-family: var(--font-head); font-weight: 700; font-size: 1rem; }
+
+/* ============================================================
+   RICHNESS / ATMOSPHERE  —  depth, light and motion so scenes
+   don't read as flat gradients.
+   ============================================================ */
+
+/* -----------------  BRANDED BOOT LOADER  ----------------- */
+#boot {
+  position: absolute; inset: 0; z-index: 200; display: flex;
+  flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(70,120,220,.28), transparent 62%),
+    linear-gradient(180deg, #0a0e22 0%, #131a3c 60%, #0b0f24 100%);
+  transition: opacity .55s ease;
+}
+#boot.hide { opacity: 0; pointer-events: none; }
+#boot .boot-glow {
+  position: absolute; width: 58%; height: 40%; top: 30%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(90,160,255,.4), transparent 62%);
+  filter: blur(42px); animation: boot-pulse 2.4s ease-in-out infinite;
+}
+@keyframes boot-pulse { 50% { opacity: .55; transform: scale(1.09); } }
+#boot .boot-logo { text-align: center; z-index: 1; }
+#boot .boot-poke { font-family: var(--font-head); font-weight: 700; letter-spacing: .5em; font-size: 1rem; color: var(--gold); }
+#boot .boot-champ {
+  font-family: var(--font-head); font-weight: 800; letter-spacing: .02em;
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem); margin-top: .3rem;
+  background: linear-gradient(180deg, #8fe9ff, #37a8e6 70%, #2b7fd0);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 6px 26px rgba(55,168,230,.5);
+}
+#boot .boot-ring {
+  z-index: 1; width: 2.7rem; height: 2.7rem; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.14); border-top-color: var(--neon);
+  animation: boot-spin .9s linear infinite;
+}
+#boot .boot-ring span { display: none; }
+@keyframes boot-spin { to { transform: rotate(360deg); } }
+#boot .boot-tip { z-index: 1; color: var(--dim); font-size: 1.02rem; font-weight: 500; letter-spacing: .02em; }
+
+/* -----------------  shared drifting aurora  ----------------- */
+@keyframes aurora {
+  0%   { transform: translate3d(-2%,-1%,0) scale(1.05); opacity: .8; }
+  100% { transform: translate3d(2%,2%,0)   scale(1.13); opacity: 1; }
+}
+
+/* -----------------  TITLE logo bloom (scene art owns the backdrop)  ----------------- */
+.title-scene::after { display: none; }
+.title-logo { position: relative; z-index: 1; }
+.title-logo::before {
+  content: ''; position: absolute; left: 50%; top: 56%; transform: translate(-50%,-50%);
+  width: 140%; height: 240%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 55% at center, rgba(8,12,28,.62) 0 42%, transparent 68%),
+    radial-gradient(ellipse at center, rgba(60,150,235,.34), transparent 64%);
+  filter: blur(20px);
+}
+.title-cast { gap: 1.1rem; }
+
+/* -----------------  RENDERED WORLD backdrop (every sub-page)  ----------------- */
+/* The lobby scene, BLURRED, sits behind #app so every menu screen (box, shop,
+   training, missions, preview, results) shares the same world instead of flat
+   dark. A dark wash keeps overlaid panels legible. Single layer → stays behind
+   #app's UI. The lobby/title/battle draw their own opaque scenes over this. */
+#frame::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10,13,28,.34), rgba(10,13,28,.56)),
+    url("../img/lobby.svg") center / cover no-repeat;
+  filter: blur(12px) saturate(1.1) brightness(1);
+  transform: scale(1.08);
+}
+
+/* -----------------  HUB : rendered arena plaza  ----------------- */
+.hub { background: url("../img/lobby.svg") center / cover no-repeat, #0d1730; }
+/* CSS light-rig / beam / grid layers no longer needed — the scene art owns it */
+.hub::before, .hub-hero::before, .hub-floor { display: none; }
+/* gentle bottom vignette so the cast + panels stay readable over the art */
+.hub-hero::after {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(140% 100% at 50% 110%, transparent 56%, rgba(6,8,20,.5)),
+    linear-gradient(180deg, transparent 64%, rgba(6,8,20,.42));
+}
+.hero-cast { padding-bottom: 10%; gap: 0.9rem; }
+/* signature circular stage: green grass centre inside a metallic tech ring */
+.hero-platform {
+  width: 68%; height: 32%; bottom: 2%; border-radius: 50%; filter: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, #8ad25c 0 33%, #64b23d 45%, #4f9a30 51%, transparent 53%),
+    radial-gradient(ellipse at center, #dbe8f6 49%, #b0c5e0 59%, #8ba3c8 65%, #62789c 69%, transparent 72%);
+  box-shadow: 0 26px 70px rgba(0,0,0,.5), 0 0 80px rgba(150,195,255,.3);
+}
+/* soft glow ring pulsing under the featured mon */
+.hero-platform::after {
+  content: ''; position: absolute; left: 50%; top: 40%; transform: translate(-50%,-50%);
+  width: 30%; height: 26%; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,.5), transparent 70%);
+  filter: blur(4px);
+}
+/* faint reflection glow under each mon */
+.hero-cast .cast-mon { position: relative; }
+.hero-cast .cast-mon::after {
+  content: ''; position: absolute; left: 50%; bottom: -4%; transform: translateX(-50%);
+  width: 70%; height: 14%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(160,200,255,.35), transparent 70%);
+  filter: blur(3px);
+}
+
+/* -----------------  BATTLE atmosphere  ----------------- */
+.battle-stage::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(72% 46% at 50% -8%, rgba(185,208,255,.14), transparent 60%),
+    radial-gradient(130% 95% at 50% 118%, rgba(0,0,10,.42), transparent 55%);
+}

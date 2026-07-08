@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2274c6"/>
+      <stop offset="0.32" stop-color="#4c93d6"/>
+      <stop offset="0.54" stop-color="#8fb9df"/>
+      <stop offset="0.70" stop-color="#f0b48a"/>
+      <stop offset="0.84" stop-color="#ff9e6b"/>
+      <stop offset="1" stop-color="#ffd6a0"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.9" r="0.5">
+      <stop offset="0" stop-color="#fffdf4"/>
+      <stop offset="0.5" stop-color="#ffe6a8" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffd08a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="towerLit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2f7ff"/><stop offset="1" stop-color="#c3d6ef"/>
+    </linearGradient>
+    <linearGradient id="towerShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8fa6cc"/><stop offset="1" stop-color="#5f77a6"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f7fbf"/><stop offset="1" stop-color="#2b5f96"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f79ac"/><stop offset="1" stop-color="#3d5488"/>
+    </linearGradient>
+    <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20305a"/><stop offset="1" stop-color="#0c1734"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="softer"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+
+  <!-- vivid sky + sun -->
+  <rect width="1600" height="650" fill="url(#sky)"/>
+  <ellipse cx="800" cy="662" rx="620" ry="230" fill="url(#sun)"/>
+
+  <!-- crisp bright clouds -->
+  <g filter="url(#softer)">
+    <ellipse cx="340" cy="140" rx="230" ry="34" fill="#ffffff" opacity="0.85"/>
+    <ellipse cx="1220" cy="115" rx="250" ry="36" fill="#fdeef0" opacity="0.8"/>
+    <ellipse cx="760" cy="205" rx="240" ry="30" fill="#fff2e6" opacity="0.6"/>
+  </g>
+
+  <!-- MID skyline (defined, mid-tone) -->
+  <g fill="url(#mid)">
+    <rect x="470" y="452" width="60" height="200"/><rect x="540" y="486" width="44" height="166"/>
+    <rect x="770" y="470" width="56" height="182"/><rect x="980" y="458" width="60" height="194"/>
+    <rect x="1050" y="492" width="42" height="160"/>
+  </g>
+  <g fill="#ffd98a" opacity="0.92">
+    <rect x="484" y="470" width="9" height="11"/><rect x="500" y="470" width="9" height="11"/><rect x="484" y="492" width="9" height="11"/><rect x="500" y="492" width="9" height="11"/>
+    <rect x="784" y="486" width="9" height="11"/><rect x="800" y="486" width="9" height="11"/><rect x="784" y="508" width="9" height="11"/>
+    <rect x="994" y="476" width="9" height="11"/><rect x="1010" y="476" width="9" height="11"/><rect x="994" y="500" width="9" height="11"/><rect x="1010" y="500" width="9" height="11"/>
+  </g>
+
+  <!-- central slim spire -->
+  <path d="M624,350 q42,-34 84,0 l0,302 l-84,0 Z" fill="url(#towerShade)"/>
+  <rect x="662" y="292" width="6" height="60" fill="#bcd6ef"/>
+  <g fill="#7fd6ff" opacity="0.85"><rect x="640" y="400" width="52" height="6"/><rect x="640" y="470" width="52" height="6"/><rect x="640" y="540" width="52" height="6"/></g>
+
+  <!-- LEFT futuristic towers (lit face + shaded face + bright edge + windows) -->
+  <g>
+    <path d="M-10,90 L210,140 L210,660 L-10,660 Z" fill="url(#towerLit)"/>
+    <path d="M210,140 L300,175 L300,660 L210,660 Z" fill="url(#towerShade)"/>
+    <rect x="206" y="120" width="7" height="540" fill="#9fe6ff"/>
+    <g fill="url(#glass)"><rect x="40" y="200" width="150" height="56"/><rect x="40" y="286" width="150" height="56"/><rect x="40" y="372" width="150" height="56"/><rect x="40" y="458" width="150" height="56"/><rect x="40" y="544" width="150" height="56"/></g>
+    <g fill="#bfe6ff" opacity="0.5"><rect x="230" y="220" width="60" height="42"/><rect x="230" y="300" width="60" height="42"/><rect x="230" y="380" width="60" height="42"/><rect x="230" y="460" width="60" height="42"/></g>
+  </g>
+
+  <!-- RIGHT futuristic towers -->
+  <g>
+    <path d="M1610,90 L1390,140 L1390,660 L1610,660 Z" fill="url(#towerLit)"/>
+    <path d="M1390,140 L1300,175 L1300,660 L1390,660 Z" fill="url(#towerShade)"/>
+    <rect x="1388" y="120" width="7" height="540" fill="#9fe6ff"/>
+    <g fill="url(#glass)"><rect x="1410" y="200" width="150" height="56"/><rect x="1410" y="286" width="150" height="56"/><rect x="1410" y="372" width="150" height="56"/><rect x="1410" y="458" width="150" height="56"/><rect x="1410" y="544" width="150" height="56"/></g>
+    <g fill="#bfe6ff" opacity="0.5"><rect x="1310" y="220" width="60" height="42"/><rect x="1310" y="300" width="60" height="42"/><rect x="1310" y="380" width="60" height="42"/><rect x="1310" y="460" width="60" height="42"/></g>
+  </g>
+
+  <!-- warm rim light along the skyline base -->
+  <rect y="600" width="1600" height="60" fill="#ffb37a" opacity="0.28" filter="url(#soft)"/>
+
+  <!-- dark foreground so the stage + cast pop -->
+  <rect y="620" width="1600" height="280" fill="url(#fg)"/>
+  <ellipse cx="800" cy="640" rx="1150" ry="120" fill="#3a5390" opacity="0.5" filter="url(#soft)"/>
+  <!-- vignette -->
+  <rect width="1600" height="900" fill="url(#sun)" opacity="0"/>
+  <path d="M0,0 H1600 V900 H0 Z M120,120 H1480 V780 H120 Z" fill="#0a1230" opacity="0.32" fill-rule="evenodd" filter="url(#softer)"/>
+</svg>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pokémon Champions — Browser Recreation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/battle.css">
+  <link rel="stylesheet" href="css/hd.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+</head>
+<body>
+  <div id="frame">
+    <div id="app" data-scene="boot"></div>
+    <div id="veil"></div>
+    <div id="toasts"></div>
+    <!-- branded boot loader (removed by main.js once the first scene is ready) -->
+    <div id="boot">
+      <div class="boot-glow"></div>
+      <div class="boot-logo">
+        <div class="boot-poke">POKÉMON</div>
+        <div class="boot-champ">CHAMPIONS</div>
+      </div>
+      <div class="boot-ring"><span></span></div>
+      <div class="boot-tip">Loading Frontier City…</div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
